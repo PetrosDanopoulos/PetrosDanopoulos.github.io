@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Petros Danopoulos</title>
+  <meta name="description" content="Mathematician with an MSc in FinTech. I build apps I wish existed.">
+  <meta property="og:title" content="Petros Danopoulos">
+  <meta property="og:description" content="I build apps I wish existed. I hope you enjoy them.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://petrosdanopoulos.github.io/">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23e8c872' text-anchor='middle'%3EPD%3C/text%3E%3C/svg%3E">
+  <!-- Caladea: free, metric-compatible stand-in for Cambria (Cambria is not installed on iPhone/Mac by default) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caladea&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000;
+      --line: #1f1f1f;
+      --text: #ededed;
+      --muted: #8a8a8a;
+      --accent: #e8c872;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --cambria: Cambria, Caladea, Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--bg); }
+    body {
+      color: var(--text); font-family: var(--sans); font-size: 17px; line-height: 1.6;
+      -webkit-font-smoothing: antialiased; max-width: 1000px; margin: 0 auto; padding: 0 24px;
+    }
+    a { color: var(--text); text-decoration-color: #444; text-underline-offset: 3px; }
+    a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+    .label { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+    /* Header */
+    header { padding: 96px 0 72px; display: flex; gap: 32px; align-items: flex-start; }
+    .golden { width: 132px; flex: none; overflow: visible; }
+    .golden .grid rect, .golden .spiral { fill: none; stroke: var(--accent); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+    .golden .grid rect { stroke-opacity: .35; }
+    .golden .spiral { stroke-opacity: .9; }
+    h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 7vw, 64px); line-height: 1.05; letter-spacing: -.01em; }
+    .role { margin-top: 12px; color: var(--muted); }
+    .role span + span::before { content: "·"; margin: 0 .5em; color: #444; }
+    #intro > div { flex: 1 1 0; min-width: 0; }
+    .about { margin-top: 20px; max-width: 620px; color: #cfcfcf; text-wrap: pretty; }
+    .about.afk { margin-top: 0; }
+
+    .tagline { font-family: var(--cambria); font-size: clamp(24px, 3.6vw, 30px); line-height: 1.25; margin-top: 18px; text-wrap: balance; }
+
+    section { border-top: 1px solid var(--line); padding: 56px 0; }
+    section > .label { margin-bottom: 32px; display: block; }
+
+    /* Apps */
+    .app { display: grid; grid-template-columns: 180px 1fr; gap: 40px; align-items: center; padding: 24px 0 48px; }
+    .app + .app { border-top: 1px dashed var(--line); padding-top: 48px; }
+    .phone {
+      width: 180px; aspect-ratio: 9 / 19.5; border-radius: 30px; border: 1px solid #2a2a2a;
+      background: linear-gradient(160deg, #161616, #0a0a0a) center/cover no-repeat;
+      box-shadow: 0 30px 60px -30px rgba(232,200,114,.15);
+    }
+    .phone.ez { background-image: url("img/eurozone-data.jpg"), linear-gradient(160deg, #161616, #0a0a0a); }
+    .phone.gv { background-image: url("img/guardia-vieja.jpg"), linear-gradient(160deg, #161616, #0a0a0a); }
+    .app h2 { font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1.15; margin-bottom: 12px; }
+    .app p { color: #cfcfcf; max-width: 520px; }
+    .links { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 15px; }
+    .btn {
+      display: inline-block; padding: 9px 16px; border-radius: 999px; background: var(--text); color: #000;
+      text-decoration: none; font-weight: 600;
+    }
+    .btn:hover { background: var(--accent); color: #000; }
+    .links a:not(.btn) { align-self: center; color: var(--muted); }
+    .more { color: var(--muted); padding-top: 8px; }
+
+    .contact { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+    footer { border-top: 1px solid var(--line); padding: 32px 0 56px; color: #555; font-size: 13px; font-family: var(--mono); }
+
+    @media (max-width: 640px) {
+      header { flex-direction: column; padding-top: 64px; gap: 24px; }
+      .golden { width: 110px; }
+      .app { grid-template-columns: 1fr; gap: 28px; }
+      .phone { width: 150px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header id="intro">
+    <svg class="golden" viewBox="-4 -4 1008 1626.03" role="img" aria-label="Photo of Petros Danopoulos inside a golden spiral">
+        <defs><clipPath id="spiral-inside"><path d="M1000 1000 L1000 0 A1000 1000 0 0 0 0 1000 Z"/><path d="M618.03 1000 L0 1000 A618.03 618.03 0 0 0 618.03 1618.03 Z"/><path d="M618.03 1236.07 L618.03 1618.03 A381.97 381.97 0 0 0 1000 1236.07 Z"/><path d="M763.93 1236.07 L1000 1236.07 A236.07 236.07 0 0 0 763.93 1000 Z"/><path d="M763.93 1145.9 L763.93 1000 A145.9 145.9 0 0 0 618.03 1145.9 Z"/><path d="M708.2 1145.9 L618.03 1145.9 A90.17 90.17 0 0 0 708.2 1236.07 Z"/><path d="M708.2 1180.34 L708.2 1236.07 A55.73 55.73 0 0 0 763.93 1180.34 Z"/><path d="M729.49 1180.34 L763.93 1180.34 A34.44 34.44 0 0 0 729.49 1145.9 Z"/><path d="M729.49 1167.18 L729.49 1145.9 A21.29 21.29 0 0 0 708.2 1167.18 Z"/><path d="M721.36 1167.18 L708.2 1167.18 A13.16 13.16 0 0 0 721.36 1180.34 Z"/></clipPath></defs>
+        <image href="img/petros.jpg" x="0" y="0" width="1000" height="1618.03" clip-path="url(#spiral-inside)" preserveAspectRatio="xMidYMid slice"/>
+        <g class="grid">
+          <rect x="0" y="0" width="1000" height="1618.03"/>
+          <rect x="0" y="1000" width="618.03" height="618.03"/><rect x="618.03" y="1236.07" width="381.97" height="381.97"/><rect x="763.93" y="1000" width="236.07" height="236.07"/><rect x="618.03" y="1000" width="145.9" height="145.9"/><rect x="618.03" y="1145.9" width="90.17" height="90.17"/><rect x="708.2" y="1180.34" width="55.73" height="55.73"/><rect x="729.49" y="1145.9" width="34.44" height="34.44"/><rect x="708.2" y="1145.9" width="21.29" height="21.29"/><rect x="708.2" y="1167.18" width="13.16" height="13.16"/>
+        </g>
+        <path class="spiral" d="M1000 0 A1000 1000 0 0 0 0 1000 A618.03 618.03 0 0 0 618.03 1618.03 A381.97 381.97 0 0 0 1000 1236.07 A236.07 236.07 0 0 0 763.93 1000 A145.9 145.9 0 0 0 618.03 1145.9 A90.17 90.17 0 0 0 708.2 1236.07 A55.73 55.73 0 0 0 763.93 1180.34 A34.44 34.44 0 0 0 729.49 1145.9 A21.29 21.29 0 0 0 708.2 1167.18 A13.16 13.16 0 0 0 721.36 1180.34"/>
+      </svg>
+    <div>
+      <h1>Petros Danopoulos</h1>
+      <p class="role"><span>Mathematician</span><span>MSc FinTech</span></p>
+      <p class="about">I studied mathematics and I am completing an MSc in FinTech at the National and Kapodistrian University of Athens. In my thesis, I study how ready each eurozone country is for the digital euro by building a composite index from ECB data.</p>
+      <p class="about afk">Away from the keyboard, I like playing bouzouki, chess, and dancing tango.</p>
+      <p class="tagline">I build apps I wish existed. I hope you enjoy them.</p>
+    </div>
+  </header>
+
+
+  <section id="apps">
+    <span class="label">Apps</span>
+
+    <article class="app">
+      <div class="phone ez" role="img" aria-label="Eurozone Data screenshot"></div>
+      <div>
+        <h2>Eurozone Data</h2>
+        <p>Data from the European Central Bank as simple charts on your phone. Swipe back and forth through months, quarters, half-years and years.</p>
+        <div class="links">
+          <a class="btn" href="https://apps.apple.com/app/id6843481184">App Store</a>
+          <a href="/eurozone-data/support/">Support</a>
+          <a href="/eurozone-data/privacy/">Privacy</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="app">
+      <div class="phone gv" role="img" aria-label="Guardia Vieja screenshot"></div>
+      <div>
+        <h2>Guardia Vieja</h2>
+        <p>A photo quiz about the composers, bandleaders, singers and lyricists behind the tangos we still dance today. Made for Día Nacional del Tango, 11 December 2026.</p>
+        <div class="links">
+          <a class="btn" href="https://apps.apple.com/app/id6845285817">App Store</a>
+          <a href="/guardia-vieja-site/">Support</a>
+          <a href="/guardia-vieja-site/privacy.html">Privacy</a>
+        </div>
+      </div>
+    </article>
+
+    <p class="more">More apps coming soon.</p>
+  </section>
+
+  <section id="contact">
+    <span class="label">Contact</span>
+    <div class="contact">
+      <a href="https://www.linkedin.com/in/petros-danopoulos-2b58471b5/">LinkedIn</a>
+      <a href="https://github.com/PetrosDanopoulos">GitHub</a>
+      <a href="mailto:petros.dano@gmail.com">Email</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Petros Danopoulos</footer>
+
+
+  <script>
+    // Desktop: tagline exactly as wide as the paragraph text above it;
+    // golden rectangle exactly as tall as everything beside it.
+    (function () {
+      var RATIO = 1008 / 1626.03;
+      function textRight(els) {
+        var max = 0;
+        els.forEach(function (el) {
+          var r = document.createRange(); r.selectNodeContents(el);
+          Array.prototype.forEach.call(r.getClientRects(), function (b) { if (b.right > max) max = b.right; });
+        });
+        return max;
+      }
+      function fitTag(tag, abouts) {
+        var r = document.createRange(); r.selectNodeContents(tag);
+        var target = textRight(abouts) - r.getBoundingClientRect().left;
+        tag.style.fontSize = '100px';
+        tag.style.fontSize = (100 * target / r.getBoundingClientRect().width) + 'px';
+      }
+      function fit() {
+        var g = document.querySelector('.golden'),
+            col = document.querySelector('#intro > div'),
+            abouts = Array.prototype.slice.call(document.querySelectorAll('.about')),
+            tag = document.querySelector('.tagline');
+        if (!window.matchMedia('(min-width: 641px)').matches) {
+          g.style.height = g.style.width = tag.style.fontSize = tag.style.width = tag.style.whiteSpace = '';
+          return;
+        }
+        tag.style.whiteSpace = 'nowrap';
+        tag.style.width = 'max-content';
+        for (var i = 0; i < 4; i++) {
+          fitTag(tag, abouts);
+          var h = col.getBoundingClientRect().height;
+          g.style.height = h + 'px';
+          g.style.width = (h * RATIO) + 'px';
+        }
+        fitTag(tag, abouts);
+      }
+      window.addEventListener('resize', fit);
+      (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
+      fit();
+    })();
+  </script>
+</body>
+</html>
