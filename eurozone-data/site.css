@@ -1,4 +1,4 @@
-/* Eurozone Data pages (home, support, privacy).
+/* Eurozone Data pages (home, support, about, privacy in eight languages).
    Colours, radii and line widths follow the app: EU blue and gold,
    cards on the surface blue, gold frames on the buttons. */
 
@@ -86,6 +86,9 @@ a:focus-visible {
   pointer-events: none;
 }
 
+/* A long title (French, Italian, Portuguese) is smaller on a phone, to stay clear of the stars. */
+.hero-title--long { font-size: clamp(18px, 6vw, 28px); }
+
 /* The name of the app is a little larger than the title of a page. */
 .hero--home .hero-title {
   font-size: clamp(24px, 8vw, 32px);
@@ -128,6 +131,33 @@ main {
   font-size: 17px;
   text-align: center;
 }
+
+/* The languages of a page: small links in rows, the open one with the gold frame. */
+.languages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 20px;
+}
+
+.languages a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.languages a:hover { background: var(--tile); }
+
+.languages a[aria-current] { border: 2px solid var(--gold); padding: 0 13px; }
 
 .muted {
   margin: 0 0 12px;
